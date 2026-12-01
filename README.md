@@ -1,4 +1,4 @@
-# Multiview Director
+﻿# Multiview Director
 
 ### See what you control.
 
@@ -6,7 +6,7 @@
 
 ![Version](https://img.shields.io/badge/version-0.15.0--beta.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)
-![License](https://img.shields.io/badge/license-GPL--2.0-green)
+![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green)
 ![Status](https://img.shields.io/badge/status-Beta-orange)
 
 Developed by **SirikStudios**.
@@ -244,8 +244,9 @@ When reporting an issue, include the OBS version, Director version, operating sy
 
 ### License and credits
 
-GNU General Public License, version 2. See [LICENSE](LICENSE) for the license text. Developed by **SirikStudios**, based on the [official OBS Studio Plugin Template](https://github.com/obsproject/obs-plugintemplate). OBS Studio is a separate project; Multiview Director is an independent plugin.
+GNU General Public License, version 2 or (at your option) any later version. See [LICENSE](LICENSE) for the license text. Developed by **SirikStudios**, based on the [official OBS Studio Plugin Template](https://github.com/obsproject/obs-plugintemplate). OBS Studio is a separate project; Multiview Director is an independent plugin.
 
 ---
 
 **Multiview Director — See what you control.**
+

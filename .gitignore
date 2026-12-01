@@ -42,3 +42,9 @@ build_*/
 
 # Project documentation
 !/docs/
+
+# Release documentation
+!/NOTICE.md
+!/INSTALL.md
+!/CHANGELOG.md
+!/SECURITY.md
