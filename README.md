@@ -1,4 +1,4 @@
-﻿# Multiview Director
+# Multiview Director
 
 ### See what you control.
 
@@ -11,248 +11,241 @@
 
 Developed by **SirikStudios**.
 
-## Introduction
+Multiview Director brings live visual scene and source control into a customizable OBS dock. Use it as a scene switcher, a multi-camera source controller, or a more extensive production workspace. It works alongside the native OBS interface rather than replacing it.
 
-Multiview Director is an integrated OBS Studio plugin
-designed to provide visual control over scenes, sources,
-cameras and production workflows.
+- [Features and controls](#features-and-controls)
+- [Production examples](#production-examples)
+- [Download and compatibility](#download-and-compatibility)
+- [Installation](#installation)
+- [Uninstallation and reset](#uninstallation-and-reset)
+- [Building from source](#building-from-source)
+- [Support and license](#support-and-license)
 
-Instead of relying exclusively on traditional text-based
-scene and source lists, Multiview Director provides
-live visual tiles directly within the OBS interface.
+## Features and controls
 
-Inspired by professional live production workflows,
-it brings visual switching and source management
-into a customizable OBS dock.
+### Live scene and source previews
 
-The plugin is designed to complement the existing
-OBS interface rather than replace it.
+- GPU-rendered live thumbnails for scenes and individual sources.
+- Visual scene selection and switching without relying solely on text-based lists.
+- Source visibility controls and visual status indicators.
+- An optional whole-scene tile alongside individual source tiles.
+- Dockable workspace with independently configurable sections.
 
-## Key Features
+### Organize your scenes
 
-### Live Scene Previews
+Open **Organize** to create and manage scene groups, choose which OBS scenes appear in each group, and reorder scenes or groups. Groups can be expanded or collapsed independently. The same OBS scene can be assigned to more than one group.
 
-- GPU-rendered live scene thumbnails.
-- Visual identification of scenes.
-- Direct scene switching.
-- Integrated scene status indicators.
-- Customizable tile sizes and arrangement.
+Adjust thumbnail size using the percentage control: click to cycle through **75%, 100%, and 150%**, or right-click to cycle in reverse. Scene groups and source previews have separate size controls.
 
-### Live Source Control
+Choose one of three tile appearances:
 
-Control individual sources directly from their
-visual previews.
+| Appearance | Style |
+| --- | --- |
+| Classic | Colored frame and footer |
+| Minimal | Thin status outline |
+| Strip | Bottom status accent |
 
-- Live source thumbnails.
-- Source visibility control.
-- Visual source status indicators.
-- Camera switching within a single scene.
-- Control of graphic overlays and titles.
-- Optional integrated scene preview tile.
+These groups organize the Director workspace; they are not a replacement for OBS scene collections.
 
-This is particularly useful for productions where
-multiple cameras and graphics are combined within
-a single OBS scene.
+### Direct Mode and Studio Mode
+
+In **Direct Mode**, scene selection operates on the current Program scene. In **Studio Mode**, use the Preview/Program workflow to prepare a scene before taking it live.
+
+- **Monitors** shows the optional integrated Preview and Program monitor section.
+- **Transitions** shows the central transition controls independently of Monitors.
+- **CUT** takes a scene immediately, subject to OBS transition constraints.
+- **AUTO** takes a scene using the selected OBS transition.
+- Tile-level CUT/AUTO controls remain available when the central transition section is hidden, where supported by the current mode and state.
+
+Source-tile CUT/AUTO controls operate on source visibility, not on the entire scene. AUTO uses the source's OBS visibility transition or a temporary Fade when appropriate.
 
 ### Native OBS Auto-follow
 
-Multiview Director can automatically follow
-scene changes made directly in OBS.
+Enable **Auto-follow** to automatically display the sources of the current OBS scene:
 
-When a scene is selected in the native OBS
-interface, its sources can automatically appear
-in the Multiview Director dock.
+| Mode | Auto-follow tracks |
+| --- | --- |
+| Direct Mode | Program |
+| Studio Mode | Preview |
 
-The scene does not need to be assigned to any
-Multiview Director group.
+This works even when a scene is selected using the native OBS Scenes dock and has never been added to a Multiview Director group. You can collapse the Director's scene groups and use it purely as a visual source controller.
 
-This allows the plugin to function as an
-independent visual source controller without
-requiring users to reorganize their existing
-OBS projects.
+**Studio Mode note:** OBS has an option called **Swap Preview/Program Scenes After Transitioning**. When enabled, a normal transition between different scenes usually returns Preview to the previous Program scene, and Auto-follow follows that Preview. Disable this option in OBS's Studio Mode transition menu if you prefer the newly transitioned scene to remain in Preview.
 
 ### Protect Program
 
-An optional protection mechanism designed
-to reduce unintended changes to the live
-Program output during production.
+Protect Program is enabled by default. When recording, streaming, Replay Buffer or Virtual Camera is active, it blocks Director source visibility actions that would affect the live Program output. Offline preparation remains editable. A separate virtual camera mix may be locked more conservatively.
+
+- It does not prevent intentional whole-scene takes.
+- It does not control changes made through native OBS controls, scripts or other plugins.
+- It is not a guarantee against every possible change to live output.
+
+If you intentionally need to switch sources within the live Program scene, review the protection state and disable Protect Program only when appropriate. Source controls may still be unavailable during transitions or other busy states.
 
 ### Exclusive Mode
 
-An alternative source control workflow
-particularly useful for multi-camera productions.
+Exclusive Mode is useful when several alternative cameras or other sources share one OBS scene. Showing an unpinned source hides the other unpinned sources in that scene. Gold-pinned sources keep independent visibility.
 
-Designed for situations where operators need
-to switch between alternative sources within
-a single scene.
+- Click an unpinned thumbnail to take that source.
+- The eye, CUT and AUTO controls toggle source visibility.
+- Enabling Exclusive or changing a pin does not itself change the picture.
+- The whole-scene tile is not affected by Exclusive Mode.
 
-### Pinning
+**Example:** Add Camera A, Camera B, Camera C and a lower-third graphic to a scene. Enable Exclusive and gold-pin the lower third. Switching between unpinned cameras leaves the graphic's visibility unchanged. You can still show or hide the graphic independently.
 
-Pin scenes and sources to support more
-controlled and flexible production workflows.
+### Two types of pinning
 
-### Scene Organization
+| Pin | Purpose |
+| --- | --- |
+| Scene / source-panel pin (blue when active) | Keeps a scene's source panel available independently of Auto-follow. Pinning does not switch the scene. |
+| Exclusive source pin (gold when active) | Keeps a source outside exclusive switching, allowing independent visibility control. |
 
-Organize large OBS projects into logical,
-customizable groups.
+Pinning a source does not automatically make it visible and does not guarantee that it will appear above another source in the OBS layer order. OBS source transforms and stacking order still apply.
 
-- Multiple scene groups.
-- Expandable and collapsible groups.
-- Drag-and-drop organization.
-- Adjustable tile scaling.
-- Three visual tile styles.
+### Whole-scene tile
 
-Create separate groups for cameras, interviews,
-presentations, graphics, breaks or other
-production segments.
+Enable **Scene tile** to display the entire scene composition as the first tile in each open source panel. It provides access to the whole scene alongside the individual source previews. Select the scene or use its CUT/AUTO controls to take the complete composition. This tile is independent of Exclusive Mode; its blue pin controls the source panel.
 
-### Studio Mode Integration
+### Persistent workspace
 
-Multiview Director supports the OBS Studio
-Mode workflow.
+Director saves its own configuration separately from OBS scene definitions. Source-panel pins, Auto-follow, source scaling, Exclusive settings, and whole-scene tile preferences are stored per scene collection. Native OBS scene and source management remains available.
 
-- Preview and Program operation.
-- Visual switching controls.
-- CUT and AUTO controls.
-- Optional integrated monitors.
-- Optional transition controls.
+## Production examples
 
-The Monitors and Transitions sections can
-be enabled or disabled independently.
+The following are illustrative interface mockups with demonstration content added to the previews. They are not unedited captures of a running production.
 
-### Customizable Workspace
+### Live streaming
 
-Adapt Multiview Director to your production
-requirements.
+Organize introductions, gameplay, interviews and breaks using visual scene previews.
 
-Use it as a compact source controller,
-a visual scene switcher or a larger
-production-oriented workspace.
+![Live streaming example](docs/images/streaming.png)
 
-- Dockable OBS interface.
-- Independent preview scaling.
-- Customizable tile organization.
-- Optional interface sections.
-- Persistent plugin configuration.
+### Multi-camera interviews
 
-## Native OBS Integration
+Switch between camera angles and manage graphics within one OBS scene using Exclusive Mode and independent source pins.
 
-Multiview Director works alongside the
-standard OBS interface.
+![Multi-camera interview example](docs/images/creator-talk.png)
 
-Users can continue managing and editing
-their scenes and sources through the
-native OBS controls.
+### Independent news production
 
-The plugin does not require replacing
-the existing OBS production workflow.
+Use the native OBS Scenes dock together with Director's visual source controls. Auto-follow also works for scenes outside the Director's own groups.
 
-## Use Cases
+![Independent news studio example](docs/images/news-studio.png)
 
-The following illustrative interface mockups
-demonstrate example production workflows.
-The preview content has been added for
-demonstration purposes.
+Other potential workflows include podcasts, concerts, education, conferences, product demonstrations and live presentations.
 
-### Live Streaming
+## Download and compatibility
 
-Organize introductory screens, gameplay,
-interviews and other streaming scenes
-using live visual previews.
+Get binary packages from [GitHub Releases](https://github.com/Sirik049/Multiview-director/releases). If no release is listed yet, a binary package has not been published.
 
-![Live Streaming](docs/images/streaming.png)
+| Platform / version | Status |
+| --- | --- |
+| Windows x64, OBS Studio 32.2.1 | Tested |
+| Windows x64, OBS Studio 33.0.3 | Tested |
+| Other OBS versions | Not guaranteed |
+| macOS / Linux | Not tested; no supported binary release at present |
 
-### Multi-Camera Interviews
+The plugin is built using OBS Studio 31.1.1 development dependencies. The build dependency version is not a compatibility guarantee.
 
-Manage individual camera angles, wide shots
-and graphic overlays within a single scene.
+## Installation
 
-![Creator Talk](docs/images/creator-talk.png)
+### Standard Windows installation
 
-### Independent News Production
+1. Close OBS Studio completely.
+2. Download and extract the Windows x64 release ZIP.
+3. Choose the package layout matching your OBS major version (32 or 33). Do not combine both layouts.
+4. Copy the corresponding **multiview-director** plugin folder into:
 
-Manage cameras and sources while continuing
-to work with the native OBS interface.
+   ```text
+   C:\ProgramData\obs-studio\plugins\
+   ```
 
-Auto-follow allows operators to access
-the sources of scenes selected directly
-in OBS.
+   You can also enter `%ProgramData%\obs-studio\plugins` in File Explorer. Create the directory if needed. Administrator permission may be required.
+5. Check the directory structure below, then start OBS.
+6. Open **Docks → Multiview Director**.
+7. Select **Organize** to add scenes, or enable Auto-follow and select a scene using the native OBS Scenes dock.
 
-![News Studio](docs/images/news-studio.png)
+For OBS 32, the installed layout is:
 
-### Other Production Workflows
+```text
+plugins/
+└── multiview-director/
+    ├── bin/64bit/multiview-director.dll
+    └── data/locale/en-US.ini
+```
 
-Multiview Director can also be useful for:
+For OBS 33, the installed layout is:
 
-- Podcasts
-- Live concerts
-- Online education
-- Conferences
-- Independent television production
-- Video interviews
-- Multi-camera recordings
-- Product demonstrations
-- Live presentations
+```text
+plugins/
+└── multiview-director/
+    ├── multiview-director.dll
+    └── data/locale/en-US.ini
+```
 
-## Compatibility
+Do not install multiple copies of the DLL in different OBS plugin locations. Keep the matching data directory together with the plugin.
 
-- Windows x64
-- OBS Studio 32.2.1 - tested
-- OBS Studio 33.0.3 - tested
+### Portable OBS 33
 
-The plugin is built using OBS Studio 31.1.1
-development dependencies.
+For an OBS 33 portable installation, use the matching OBS 33 layout in the `plugins` directory under the portable OBS root. If creating a separate portable test environment, make sure OBS is actually running in portable mode (for example, with `portable_mode.txt` in the portable OBS root). Do not assume that merely extracting OBS into another folder isolates its configuration.
 
-Compatibility with other versions and
-operating systems is not currently guaranteed.
+### Updating
 
-## Download
+Close OBS, replace the previous plugin folder with the matching layout from the new release, and restart OBS. Keep the plugin configuration if you want to retain your workspace. Back up your OBS and Director settings before updating.
 
-Binary packages will be available from
-the GitHub Releases section.
+## Uninstallation and reset
 
-https://github.com/Sirik049/Multiview-director/releases
+### Remove the plugin
 
-## Development
+1. Close OBS completely.
+2. Remove only the `multiview-director` folder from the plugin location used during installation.
+3. Restart OBS and confirm that Multiview Director no longer appears in Docks.
 
-Multiview Director is developed using:
+Your Director settings can be retained for later reinstallation. This does not require deleting any OBS scene collections or profiles.
 
-- C++
-- Qt 6
-- OBS Frontend API
-- libobs
-- CMake
-- Microsoft Visual Studio
+### Optional complete settings reset
 
-The source code is available in this repository.
+For a standard Windows installation, Director stores its settings in:
 
-## Development Status
+```text
+%APPDATA%\obs-studio\plugin_config\multiview-director\settings.ini
+```
 
-**Current version: 0.15.0-beta.1**
+For a portable installation, use the corresponding directory inside that installation's portable OBS configuration root. The exact settings path is also reported in the OBS log when Director loads.
 
-Multiview Director is currently in beta.
+With OBS closed, back up and then remove only the `multiview-director` configuration directory if you deliberately want to discard Director preferences. Do not remove the entire `plugin_config` directory or your OBS profiles and scene collections.
 
-Users are encouraged to test the plugin
-before using it in critical live productions.
+## Building from source
 
-Feedback, bug reports and suggestions
-are welcome.
+The project uses C++, Qt 6, libobs, OBS Frontend API and CMake. OBS Studio 31.1.1 development dependencies are specified in `buildspec.json`.
 
-## License
+The included Windows preset targets Visual Studio 2022 and requires the matching toolchain and Windows SDK. The verified development build was made with Visual Studio 2026 using a local CMake user preset. Other toolchain configurations have not been independently verified here.
 
-GNU General Public License, version 2.
-See the LICENSE file for details.
+Clone the repository and consult `CMakePresets.json` for the supplied presets. For a machine configured with the Visual Studio 2022 preset's required dependencies:
 
-## Credits
+```sh
+git clone https://github.com/Sirik049/Multiview-director.git
+cd Multiview-director
+cmake --preset windows-x64
+cmake --build --preset windows-x64
+```
 
-Developed by SirikStudios.
+For Visual Studio 2026, create a local `CMakeUserPresets.json` containing an appropriate generator, installed Windows SDK and toolset. Do not commit machine-specific settings. The verified local build used the `windows-x64-local` preset with RelWithDebInfo.
 
-Based on the official OBS Studio Plugin Template:
+## Support and license
 
-https://github.com/obsproject/obs-plugintemplate
+### Beta status
+
+**Current version: 0.15.0-beta.1.** Multiview Director is beta software. Test it in a non-critical production before relying on it live. Compatibility and behavior with every OBS configuration or third-party plugin have not been verified.
+
+If the dock is missing, verify the plugin directory layout, OBS version, and whether a duplicate DLL is installed. Check **Help → Log Files → View Current Log** for `multiview-director` and its loading status.
+
+When reporting an issue, include the OBS version, Director version, operating system, reproduction steps and relevant OBS log excerpts. Remove sensitive information before sharing logs. Report issues through [GitHub Issues](https://github.com/Sirik049/Multiview-director/issues) when available.
+
+### License and credits
+
+GNU General Public License, version 2. See [LICENSE](LICENSE) for the license text. Developed by **SirikStudios**, based on the [official OBS Studio Plugin Template](https://github.com/obsproject/obs-plugintemplate). OBS Studio is a separate project; Multiview Director is an independent plugin.
 
 ---
 
-**Multiview Director**
-
-*See what you control.*
+**Multiview Director — See what you control.**
