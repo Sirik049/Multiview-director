@@ -50,3 +50,37 @@ https://github.com/obsproject/obs-plugintemplate
 ## Development status
 
 This project is currently in beta.
+
+## Use Cases
+
+Illustrative interface mockups showing example
+production workflows.
+
+### Live Streaming
+
+Switch between different production scenes
+using visual previews.
+
+![Live Streaming](docs/images/streaming.png)
+
+### Multi-Camera Interviews
+
+Control individual camera angles and graphic
+overlays within a single scene.
+
+![Creator Talk](docs/images/creator-talk.png)
+
+### Independent News Production
+
+Manage cameras and sources while working
+with the native OBS interface.
+
+![News Studio](docs/images/news-studio.png)
+
+### Native OBS Integration
+
+Auto-follow displays the sources of scenes
+selected directly in OBS, even when those
+scenes are not assigned to a Multiview
+Director group.
+

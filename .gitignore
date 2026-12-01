@@ -39,3 +39,6 @@ CMakeUserPresets.json
 .deps/
 .vs/
 build_*/
+
+# Project documentation
+!/docs/
