@@ -119,29 +119,29 @@ Enable **Scene tile** to display the entire scene composition as the first tile 
 
 Director saves its own configuration separately from OBS scene definitions. Source-panel pins, Auto-follow, source scaling, Exclusive settings, and whole-scene tile preferences are stored per scene collection. Native OBS scene and source management remains available.
 
-## Production examples
 
-The following are illustrative interface mockups with demonstration content added to the previews. They are not unedited captures of a running production.
+## Real-world workflow examples
 
-### Live streaming
+Actual screenshots of Multiview Director running inside OBS Studio with sample production assets.
 
-Organize introductions, gameplay, interviews and breaks using visual scene previews.
+### Live Streaming
 
-![Live streaming example](docs/images/streaming.png)
+Organize scenes and visually switch between introductions, live content and breaks.
 
-### Multi-camera interviews
+![Live streaming](docs/images/live-streaming.webp)
 
-Switch between camera angles and manage graphics within one OBS scene using Exclusive Mode and independent source pins.
+### Pinned Source Panels
 
-![Multi-camera interview example](docs/images/creator-talk.png)
+Keep multiple source panels available and independently control overlays.
 
-### Independent news production
+![Pinned source panels](docs/images/pinned-source-panels.webp)
 
-Use the native OBS Scenes dock together with Director's visual source controls. Auto-follow also works for scenes outside the Director's own groups.
+### Multi-camera Interview Workflow
 
-![Independent news studio example](docs/images/news-studio.png)
+Switch between alternative camera views using Exclusive Mode while keeping chat graphics independently controlled.
 
-Other potential workflows include podcasts, concerts, education, conferences, product demonstrations and live presentations.
+![Interview source switching](docs/images/interview-source-switching.webp)
+
 
 ## Download and compatibility
 
@@ -278,6 +278,7 @@ GNU General Public License, version 2 or (at your option) any later version. See
 ---
 
 **Multiview Director. See what you control.**
+
 
 
 
