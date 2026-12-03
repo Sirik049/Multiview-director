@@ -48,3 +48,9 @@ build_*/
 !/INSTALL.md
 !/CHANGELOG.md
 !/SECURITY.md
+
+# Installer source
+!/installer/
+
+# Installer source
+!/installer/

@@ -1,14 +1,14 @@
 ﻿# Multiview Director
 
- ## Video Demonstration
+![Multiview Director](docs/images/github-banner.png)
+
+## Video Demonstration
+
+See Multiview Director in action.
 
 [![Watch the demo](https://img.youtube.com/vi/5BhjqNNBiK8/hqdefault.jpg)](https://youtu.be/5BhjqNNBiK8)
 
 Click the image to watch the demo.
-
-See Multiview Director in action.
-
-[![Multiview Director – Video Demonstration](https://img.youtube.com/vi/5BhjqNNBiK8/hqdefault.jpg)](https://youtu.be/5BhjqNNBiK8)
 
 
 **Visual scene switching and source control for OBS Studio.**
@@ -158,7 +158,27 @@ The plugin is built using OBS Studio 31.1.1 development dependencies. The build 
 
 ## Installation
 
-### Standard Windows installation
+### Automatic Windows installation (recommended)
+
+Download the Windows Setup EXE from
+[GitHub Releases](https://github.com/Sirik049/Multiview-director/releases).
+
+- Close OBS Studio.
+- Run the installer.
+- Select your installed OBS directory.
+- Setup automatically selects the OBS 32 or 33 layout.
+- Start OBS and open Docks > Multiview Director.
+
+To uninstall, use Windows Installed apps.
+Your Director settings are retained.
+
+The installer is unsigned.
+
+[Installer source code](installer/)
+
+For portable OBS, use the manual ZIP package.
+
+### Manual Windows installation
 
 1. Close OBS Studio completely.
 2. Download and extract the Windows x64 release ZIP.
@@ -258,4 +278,6 @@ GNU General Public License, version 2 or (at your option) any later version. See
 ---
 
 **Multiview Director. See what you control.**
+
+
 
