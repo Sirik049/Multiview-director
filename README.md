@@ -256,5 +256,5 @@ GNU General Public License, version 2 or (at your option) any later version. See
 
 ---
 
-**Multiview Director — See what you control.**
+**Multiview Director. See what you control.**
 
