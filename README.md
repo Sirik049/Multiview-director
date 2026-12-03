@@ -2,6 +2,12 @@
 
  ## Video Demonstration
 
+ ## Video Demonstration
+
+[![Watch the demo](https://img.youtube.com/vi/5BhjqNNBiK8/hqdefault.jpg)](https://youtu.be/5BhjqNNBiK8)
+
+Click the image to watch the demo.
+
 See Multiview Director in action.
 
 [![Multiview Director – Video Demonstration](https://img.youtube.com/vi/5BhjqNNBiK8/hqdefault.jpg)](https://youtu.be/5BhjqNNBiK8)
