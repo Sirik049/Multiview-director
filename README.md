@@ -13,7 +13,17 @@ Control scenes, cameras and individual sources from a single dock.
 
 ## See it in action
 
+### Feature demonstration
+
 [![Watch the demonstration](https://img.youtube.com/vi/5BhjqNNBiK8/hqdefault.jpg)](https://youtu.be/5BhjqNNBiK8)
+
+### Real-time camera switching
+
+Three physical USB cameras with live previews, Exclusive Mode and independently pinned graphics.
+
+[![Real-time camera switching](https://img.youtube.com/vi/gI2YlupIlUE/hqdefault.jpg)](https://youtu.be/gI2YlupIlUE)
+
+**Three cameras. One scene. Full visual control.**
 
 ## Key features
 
@@ -42,3 +52,4 @@ Control scenes, cameras and individual sources from a single dock.
 Developed by **SirikStudios**.
 
 **Multiview Director - See what you control.**
+
